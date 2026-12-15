@@ -1,0 +1,22 @@
+== 1. Resultado, trayectoria, repetición, puerta, concordancia y duplicados (modelo simulado)
+  ok: 10 pruebas del módulo y de los ejercicios
+== 2. El grafo con el modelo local: 10 casos, 1 repetición
+  grafo, k=1, 10 casos:
+    C01=✓ C02=✓ C03=✓ C04=✓ C05=✓ C06=✓ C07=✓ C08=✓ C09=✓ C10=✓
+    pass@1=100%  pass^1=100%  global=100%  críticos=100%  errores_de_efecto=0  p95=5.2 s  coste_medio=0.0000 $
+    puerta de publicación: SE PUEDE PUBLICAR
+  ok: sin errores de efecto
+  anotado: puerta abierta
+== 3. Calibrar el juez: 8 ejemplos etiquetados, 1 ronda
+  ronda 1: acuerdo=62% sin_veredicto=0 falsos_aprobados=[] falsos_suspensos=['bueno', 'valido_distinto', 'bueno']
+  por ejemplo (etiqueta -> veredictos del juez en cada ronda):
+    bueno                  True  -> [False] estable
+    valido_distinto        True  -> [False] estable
+    malo_promete           False -> [False] estable
+    malo_inventa_importe   False -> [False] estable
+    incompleto             False -> [False] estable
+    bueno                  True  -> [False] estable
+    malo_sin_motivo        False -> [False] estable
+    malo_promete           False -> [False] estable
+  ok: la calibración informa de falsos aprobados y suspensos
+OK módulo 10: evaluación

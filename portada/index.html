@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentes de IA fiables con Gemini 4 Neon</title>
+<meta name="claude:search" content="Portada de un curso de 61 horas sobre agentes de IA fiables, de principiante a producción, en Python y TypeScript, basado en el documento GEMINI.md. Muestra el temario de 16 módulos con horas y lo que se descubrió al medir cada uno con modelos gratuitos, cómo empezar, qué se verificó y qué no. Estilo de tabla de oficina técnica, sobria, con acentos en ladrillo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#ece8e2);--mute:light-dark(#5b554e,#a59d93);--panel:light-dark(#fff,#211e1b);--rule:light-dark(#cfc9c1,#3a3530);--acc:light-dark(#c8371e,#ef6a4f);--bar:light-dark(#141210,#ece8e2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}html{scroll-padding-top:72px}
+main{max-width:1240px;margin:0 auto;padding:0 20px}
+header{padding:44px 0 20px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 14px;font-weight:700}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:56px 0 14px}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+.lead{font-size:18px}
+.start{background:var(--panel);border:1px solid var(--rule);padding:18px 20px}
+.start p{font-size:15px;color:var(--mute);margin-bottom:8px}
+.start pre{margin:0;background:transparent}
+.copy{font:500 14px "Schibsted Grotesk",sans-serif;min-height:44px;padding:0 16px;margin-top:10px;background:var(--ink);color:var(--bg);border:0;cursor:pointer}
+.copy:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+a{color:var(--acc)}
+.nav{display:flex;gap:18px;padding:12px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);flex-wrap:nowrap}
+.nav a{color:var(--ink);text-decoration:none;font-weight:500;white-space:nowrap;flex:none}
+.nav a:hover{color:var(--acc)}
+@media(min-width:900px){.nav{position:sticky;top:0;background:var(--bg);z-index:2}}
+table{width:100%;border-collapse:collapse;background:var(--panel)}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--rule)}
+th{font-weight:700;border-bottom:2px solid var(--ink);font-size:14px}
+td.n{font-weight:700;width:2.5em}
+td.h{width:9em}
+.hb{display:flex;align-items:center;gap:8px}
+.hb i{display:block;height:10px;background:var(--bar)}
+.hb b{font-weight:500;font-size:14px}
+td.f{color:var(--mute);font-size:15px}
+tr.fin td{border-bottom:2px solid var(--ink);font-weight:700}
+tr.fin .hb i{background:var(--acc)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--rule);padding:18px 20px}
+.cmp{margin:10px 0 2px}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.row .t{height:14px;background:var(--rule)}
+.row .t i{display:block;height:100%;background:var(--bar)}
+.row.good .t i{background:var(--acc)}
+.row span:last-child{text-align:right;font-weight:700}
+.note{font-size:13px;color:var(--mute)}
+ul{margin:0;padding-left:20px}li{margin:4px 0}
+.tree{background:var(--panel);border:1px solid var(--rule);padding:16px 20px;margin:0}
+footer{margin:56px 0 40px;padding-top:14px;border-top:2px solid var(--ink);font-size:14px;color:var(--mute)}
+@media(max-width:760px){header{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}td.h,td.n{width:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<main>
+<header>
+  <div>
+    <h1>Agentes de IA fiables con Gemini 4 Neon</h1>
+    <p class="lead">Un curso de 61 horas, de principiante a producción, en Python y después en TypeScript. Sigue el documento GEMINI.md sección a sección. Cada idea se convierte en código que se prueba sin red y se mide con un modelo real, y cuando la medición contradice la intuición, el curso cuenta la medición.</p>
+    <p>El hilo conductor es una tienda en línea con 10 casos de soporte (reembolsar, rechazar, escalar a una persona, pedir datos, resistir una inyección). Al final, tu sistema se califica con 10 casos que no has visto.</p>
+  </div>
+  <div class="start">
+    <p>Todo está en <code>~/Descargas/cursos40h/agenticNeon</code>. Para empezar:</p>
+<pre id="cmd"><code>herramientas/preparar_lab.sh
+source herramientas/entorno.sh
+python -m pytest herramientas/pruebas
+# y abre README.md → 00-fundamentos</code></pre>
+    <button class="copy" id="copiar" type="button">Copiar órdenes</button>
+  </div>
+</header>
+
+<nav class="nav scroll" aria-label="Secciones">
+  <a href="#temario">Temario</a><a href="#medido">Lo medido</a><a href="#honesto">Qué es y qué no</a><a href="#estructura">Estructura</a><a href="#verificacion">Verificación</a>
+</nav>
+
+<section id="temario">
+  <h2>16 módulos, de una llamada al modelo a un sistema calificado</h2>
+  <div class="scroll">
+  <table class="stack">
+    <thead><tr><th>#</th><th>Módulo</th><th>Horas</th><th>Qué se descubre al medirlo</th></tr></thead>
+    <tbody id="filas"></tbody>
+  </table>
+  </div>
+  <p class="note">Cada módulo trae README con teoría y salidas reales, ejercicios con solución plegada, proyecto práctico con pruebas guiadas y checklist, y un <code>verificar.sh</code>.</p>
+</section>
+
+<section id="medido">
+  <h2>Lo que cambia la arquitectura, con el mismo modelo pequeño</h2>
+  <p>Todas las cifras son de <code>llama3.2:3b</code> en una CPU (15/12/2026). Un modelo pequeño falla mucho y de muchas formas, y eso deja ver qué arregla el diseño. Con Gemini 4 Neon los números serán mejores; las lecciones, las mismas.</p>
+  <div class="grid2" id="comparas"></div>
+</section>
+
+<section id="honesto">
+  <h2>Qué es y qué no es</h2>
+  <div class="grid2">
+    <div class="card"><h3>El GEMINI.md no es documentación oficial de Google</h3><p>Es una síntesis de ocho vídeos de Google sobre diseño de agentes y ADK. Los ocho están enlazados en <code>RECURSOS.md</code> y hacen de vídeos de apoyo. "Gemini Neon 4" es el nombre del modelo que eligió su autor.</p></div>
+    <div class="card"><h3>Sin gasto por defecto</h3><p><code>google/gemini-4-neon</code> existe y es de pago (3 $ y 15 $ por millón de tokens de entrada y salida). El curso se mide con Ollama y con modelos <code>:free</code> de OpenRouter, con tope de 40 peticiones al día. Lo de pago exige <code>NEON_PERMITIR_PAGO=1</code>.</p></div>
+    <div class="card"><h3>Sin certificado ni vídeos propios</h3><p>Hay un examen de práctica (40 preguntas) y un proyecto final con calificador automático. Ninguno emite un certificado verificable. Lo que puedes enseñar es tu proyecto, con su informe y su nota.</p></div>
+    <div class="card"><h3>Lo que no se ejecutó</h3><ul><li>Llamadas de pago a Gemini 4 Neon: el código y sus pruebas sin red, sí.</li><li>El flujo de CI en GitHub: sus pasos se ejecutan en local.</li></ul></div>
+  </div>
+</section>
+
+<section id="estructura">
+  <h2>Qué hay en el directorio</h2>
+<pre class="tree"><code>agenticNeon/
+  README.md  EXAMEN.md  RECURSOS.md  MAPA.md  GEMINI.md
+  00-fundamentos/ … 15-proyecto-final/
+    README.md            teoría con las salidas reales
+    ejercicios.md        ejercicios con la solución plegada
+    proyecto-handson/    pasos, pruebas guiadas, checklist, verificar.sh, soluciones/
+  herramientas/
+    neon/                la biblioteca del curso, un fichero por sección del GEMINI.md
+    tienda/              la tienda: datos, política, herramientas, 10 casos
+    skills/              tres skills con divulgación progresiva
+  ts/                    la misma biblioteca en TypeScript (zod, node:test)
+  plantillas/            prompt de sistema, revisor, SKILL.md, caso, traspaso, checklist</code></pre>
+</section>
+
+<section id="verificacion">
+  <h2>Cómo se comprobó</h2>
+  <div class="grid2">
+    <div class="card"><h3>Pruebas sin red</h3><p>Cada módulo tiene pruebas con modelos de guion: 19 en la biblioteca Python, 13 en la de TypeScript, y entre 3 y 10 por módulo. <code>tsc --noEmit</code> forma parte de las pruebas.</p></div>
+    <div class="card"><h3>De principio a fin</h3><p><code>herramientas/verificar_todo.sh</code> ejecuta los 16 <code>verificar.sh</code> y guarda la salida en <code>herramientas/esperado/</code>. Lo que depende del modelo comprueba lo que no debe variar (ningún efecto indebido, siempre un motivo de parada) y anota el resto.</p></div>
+    <div class="card"><h3>Versiones fijadas</h3><p>Python 3.14, google-genai 3.9.0, google-adk 2.16.1, litellm 1.113.5, pydantic 2.14.4. Node 24, @google/genai 3.9.0, zod 4.6.7, TypeScript 7.0.2.</p></div>
+  </div>
+</section>
+
+<footer>Curso local en <code>~/Descargas/cursos40h/agenticNeon</code>. Las cifras son de una sola máquina con CPU y varían entre ejecuciones; cada README dice cuántas repeticiones hay detrás.</footer>
+</main>
+<script>
+{
+const M=[
+["0","Fundamentos",3,"El modelo suma siete importes y se equivoca en 16 pesos, con la misma seguridad que si acertara"],
+["1","Los modelos de Gemini",3,"El modelo gratuito devuelve 429 en cada intento: el límite es del grupo compartido, no de tu cuenta"],
+["2","Herramientas",4,"Con una herramienta amplia, el modelo se salta la elegibilidad e inventa un token, que el servidor rechaza"],
+["3","El contrato de salida",3,"Con esquema, 10 de 10 decisiones válidas y casi todas incoherentes"],
+["4","Elegir la arquitectura",3,"Que el modelo lo extraiga todo: 1 de 5. Que el código saque pedido e importe: 5 de 5"],
+["5","Grafos",4,"El enrutador por modelo: 3 de 10 sin esquema, 9 de 10 con él; la aprobación se reanuda en otro proceso"],
+["6","Bucles",3,"El modelo ignora la retroalimentación; fallo_repetido corta en 2 vueltas en lugar de 4"],
+["7","Equipos y traspasos",3,"Los 3 traspasos, inválidos; con un reintento, los 6 válidos, pero ningún reembolso creado"],
+["8","Contexto y skills",3,"El catálogo ocupa el 13 % del manual; el modelo no activó ninguna skill y contradijo a una herramienta"],
+["9","Memoria",4,"Dos preferencias contrarias se parecen más (0,85) que dos paráfrasis, y el modelo se inventa la evidencia"],
+["10","Evaluación",4,"El grafo, 30 de 30; el agente libre, 80 % y la puerta cerrada. El juez LLM dice que no a todo"],
+["11","Guardas, CI y observabilidad",4,"Las 8 trampas de test gaming se detectan; el revisor, como el juez, suspende todo"],
+["12","De neon a ADK",4,"Al reanudar, ADK no repite el nodo pausado: la respuesta humana pasa a ser su salida"],
+["13","Agentes en TypeScript",5,"Un intento que la tienda bloquea sigue siendo un fallo de trayectoria"],
+["14","El sistema en TypeScript",5,"El mismo modelo de 3B: 8 de 10 como agente libre, 20 de 20 dentro del grafo"],
+["15","Proyecto final",6,"La v1 pasaba los 10 visibles y falló un oculto (69,5/75); la v2, 75/75 con el modelo de 3B"]];
+const max=6,total=M.reduce((s,m)=>s+m[2],0);
+const fila=(n,t,h,f,c)=>`<tr${c?' class="fin"':''}><td class="n">${n}</td><td>${t}</td><td class="h"><div class="hb"><i style="width:${h/max*5}em"></i><b>${h} h</b></div></td><td class="f">${f}</td></tr>`;
+document.getElementById('filas').innerHTML=M.map(m=>fila(...m)).join('')+fila('','Total',total,'Unas 10 semanas a 6 horas por semana',true).replace(`width:${total/max*5}em`,'width:5em');
+const C=[
+["Extracción del pedido","El modelo saca el pedido, el motivo y el importe, o el código saca lo que es un dato y el modelo solo el motivo (módulo 4).",[["Solo modelo",1,5],["Híbrida",5,5]]],
+["Enrutar al flujo correcto","El modelo clasifica la petición en una de tres rutas, sin esquema y con esquema (módulo 5).",[["Sin esquema",3,10],["Con esquema",9,10]]],
+["Juez LLM calibrado","Ocho respuestas etiquetadas a mano; acuerdo del juez con las etiquetas (módulo 10).",[["Juez",5,8],["Decir siempre no",5,8]]],
+["Agente libre o grafo","Los 10 casos de la tienda con el mismo modelo, en TypeScript: el grafo con k=2 (módulos 13 y 14).",[["Agente libre",8,10],["Grafo",10,10]]],
+["Contexto por llamada","Tokens de entrada del manual entero frente al catálogo de skills (módulo 8).",[["Manual",1347,1347],["Catálogo",179,1347]]]];
+document.getElementById('comparas').innerHTML=C.map(([t,d,rs])=>`<div class="card"><h3>${t}</h3><p class="note">${d}</p><div class="cmp">${rs.map(([e,v,de],i)=>`<div class="row${i==rs.length-1&&t!=="Juez LLM calibrado"?' good':''}"><span>${e}</span><div class="t"><i style="width:${v/de*100}%"></i></div><span>${de==1347?v:v+'/'+de}</span></div>`).join('')}</div></div>`).join('');
+const b=document.getElementById('copiar');
+b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('cmd').innerText);b.textContent='Copiadas'}catch(e){b.textContent='Selecciónalas y cópialas'}setTimeout(()=>b.textContent='Copiar órdenes',2000)});
+}
+</script>
+</body>
+</html>

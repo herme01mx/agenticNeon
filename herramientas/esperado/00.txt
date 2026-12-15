@@ -1,0 +1,41 @@
+== 1. La biblioteca y la regla práctica, sin modelo
+  ok: 19 pruebas de la biblioteca neon y la tienda
+  ok: 4 pruebas del módulo (regla práctica, Guion, guardia de pago)
+  función                                  <- Calcular el máximo reembolsable de un pedido
+  modelo                                   <- Entender qué quiere un cliente que escribe 'esto llegó todo mal'
+  flujo de trabajo                         <- Comprobar elegibilidad antes de reembolsar
+  bucle acotado                            <- Redactar una respuesta hasta que cumpla el formato
+  validación + confirmación + auditoría    <- Crear el reembolso
+  función                                  <- Saber si pasaron más de 30 días desde la entrega
+  modelo                                   <- Decidir si un mensaje es una queja o una pregunta
+== 2. Una llamada (Ollama)
+  modelo: llama3.2:3b
+  respuesta: Un agente de Inteligencia Artificial (IA) es un programa informático que puede tomar decisiones y actuar en un entorno virtual o real, utilizando algoritmos y técnicas de aprendizaje automático para adaptarse a nuevas situaciones.
+  tokens: entrada=44 salida=54  segundos=7.4  coste=$0.000000
+  ok: responde y mide tokens
+== 3. La semilla hace repetible la respuesta
+  semilla 42: 'Luminaresco'
+  semilla 42: 'Luminaresco'
+  semilla 7:  'Lumérica'
+  misma semilla, misma respuesta: True
+  otra semilla, otra respuesta: True
+  ok: misma semilla, misma respuesta
+== 4. Lo exacto no se le pide al modelo (se anota, no se exige)
+  el modelo dice: 'El total es: 8963.94'
+  el código dice: 8947.94
+  ¿coinciden?: False
+  ok: el código da el total exacto
+== 5. Ejercicios: lo que cuesta el prompt de sistema y la suma con herramienta
+  entrada sin sistema: 26 tokens; con sistema: 310 tokens; el prompt cuesta 284 por petición
+  un caso de 3 vueltas lo paga 3 veces: 852 tokens
+  ok: el prompt de sistema cuesta cientos de tokens por petición
+      [1] sumar({"importes": "899.00, 3352.40, 1499.00, 650.00, 780.00, 1200.00, 567.54"}) -> "8947.94"
+  respuesta: El resultado de la suma es: 8947.94
+  modelo=ollama:llama3.2:3b motivo=fin vueltas=2 llamadas=1 errores=0 efectos=0 entrada=421 salida=62 coste=0.0000 segundos=11
+  ¿la herramienta dio el total exacto?: True
+  ¿la respuesta tiene esas cifras?: True
+  ¿y con el formato mexicano 8,947.94 o 8947.94?: True
+  ok: la herramienta da el total exacto
+== 6. Una llamada a Gemma 4 gratis en OpenRouter (1 petición)
+  SALTADO: sin clave de OpenRouter o sin cupo hoy
+OK módulo 0: fundamentos

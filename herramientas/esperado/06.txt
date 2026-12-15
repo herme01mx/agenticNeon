@@ -1,0 +1,16 @@
+== 1. Bucle acotado, cuatro fallos, criterios medibles y bucles por parte (modelo simulado)
+  ok: 8 pruebas del módulo y de los ejercicios
+== 2. Fallo 4: un bucle grande frente a bucles pequeños
+  probabilidad de que las 3 partes salgan bien en un intento: 0.343
+  un bucle con 3 intentos para todo:      aprueba el 72%, coste: hasta 9 redacciones
+  un grafo con un bucle de 3 por parte:   aprueba el 92%, coste esperado: 4.2 redacciones
+  ok: el grafo aprueba más
+== 3. El redactor con el modelo local (como mucho 4 intentos)
+  intento 1: score=0.8 aprobado=False fallos=['falta el reembolso exacto: R-0002', 'falta el plazo: 5 a 10 días hábiles']
+      'Lo siento, pero no pudimos entregar el pedido P-1002 debido a que el paquete se perdió durante su transporte. Como resultado, te reembolsaremos la cantidad de $899.00 en tu cuenta bancaria dentro de los próximos 3 días hábiles.'
+  intento 2: score=0.8 aprobado=False fallos=['falta el reembolso exacto: R-0002', 'falta el plazo: 5 a 10 días hábiles']
+      'Lo siento, pero no pudimos entregar el pedido P-1002 debido a que el paquete se perdió durante su transporte. Como resultado de este incidente, te reembolsaremos la cantidad de $899.00 en tu cuenta bancaria dentro de los próximos 5 días hábiles, como es obliga'
+  situacion=escalado motivo=fallo_repetido iteraciones=2
+  ok: el bucle termina con un motivo
+  anotado: escalado a una persona (es una salida válida)
+OK módulo 6: bucles

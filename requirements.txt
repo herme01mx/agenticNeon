@@ -1,0 +1,11 @@
+# Versiones verificadas el 15/12/2026 (Python 3.14)
+google-genai==3.9.0
+google-adk==2.16.1
+openai==3.69.1
+anthropic==2.21.0
+pydantic==2.14.4
+pytest==9.2.0
+litellm==1.113.5
+sqlalchemy==2.1.10
+aiosqlite==0.22.1
+greenlet==3.5.6

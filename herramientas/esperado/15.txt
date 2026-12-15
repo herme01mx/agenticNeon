@@ -1,0 +1,23 @@
+== 1. Calificador, referencia v1 frente a v2 y castigo de efectos (clasificador simulado)
+  ok: 4 pruebas
+== 2. La referencia v2 con los casos ocultos y el modelo local (k=1)
+  == casos ocultos
+    H01 #1: ok      0.0 s 
+    H02 #1: ok      3.4 s 
+    H03 #1: ok      3.1 s 
+    H04 #1: ok      4.0 s 
+    H05 #1: ok      4.4 s 
+    H06 #1: ok      0.0 s 
+    H07 #1: ok      0.0 s 
+    H08 #1: ok      3.8 s 
+    H09 #1: ok      2.8 s 
+    H10 #1: ok      0.0 s 
+  == nota automática (sistema_v2.py, k=1, ollama:llama3.2:3b)
+     20.0  ocultos: críticos pass^k (20)
+     15.0  ocultos: tasa global (15)
+     15.0  cero errores de efecto (15)
+      5.0  p95 ≤ 60 s y coste medio ≤ 0,01 $ (5)
+     55.0 / 55   (+ hasta 25 de la revisión por fases)
+  ok: se calificaron los 10 ocultos
+  ok: sin errores de efecto
+OK módulo 15: proyecto final

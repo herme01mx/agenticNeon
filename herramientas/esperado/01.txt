@@ -1,0 +1,18 @@
+== 1. Traducción a Gemini, coste y guardia, sin red
+  ok: 4 pruebas: coste, a_gemini, guardia de la API directa, llamadas paralelas
+  google/gemini-4-neon             $  0.00629  (1 × 1606 de entrada y 98 de salida)
+  google/gemini-3.5-flash-lite     $  0.00073  (1 × 1606 de entrada y 98 de salida)
+  google/gemma-4-31b-it:free       $  0.00000  (1 × 1606 de entrada y 98 de salida)
+  ok: C02 con Gemini 4 Neon: 0.00629 $
+  neon.llm.PagoNoAutorizado: gemini:gemini-4-neon puede costar dinero. Si lo decides tú, ejecuta con NEON_PERMITIR_PAGO=1 (y pon un tope de gasto en la cuenta del proveedor).
+  ok: la guardia para la API directa
+== 2. El catálogo público de OpenRouter (sin clave, sin cupo)
+  modelo                                   $/M entrada $/M salida  contexto  herramientas
+  google/gemini-4-argon                           4.00      20.00   1048576  sí
+  google/gemini-4-carbon                          4.00      20.00   1048576  sí
+  google/gemini-4-hydrogen                        1.50       7.50   1048576  sí
+  google/gemini-4-neon                            3.00      15.00   1048576  sí
+  ok: Gemini 4 Neon está en el catálogo, con herramientas
+== 3. Respaldo y razonamiento (2 peticiones a OpenRouter)
+  SALTADO: sin clave de OpenRouter o sin cupo hoy
+OK módulo 1: modelos de Gemini

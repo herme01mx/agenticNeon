@@ -1,0 +1,15 @@
+== 1. Tipos (tsc --noEmit) de la biblioteca y de los módulos 13 y 14
+  ok: sin errores de tipos
+== 2. Biblioteca y tienda: 13 pruebas
+  ok: 13 pruebas de ts/
+  ok: ninguna falla
+== 3. El agente y los ejercicios: 7 pruebas
+  ok: 7 pruebas del módulo y de los ejercicios
+== 4. El agente TypeScript con el modelo local: C02
+  C02: FALLA (resultado=no, trayectoria=no) se esperaba 1 reembolso de 899.00 en P-1002; efectos=[]; falta crear_reembolso (en orden)
+      fin, 2 vueltas, 17 s, llamadas=[comprobar_elegibilidad]
+      respuesta: "Lo siento, pero necesito confirmar el número de pedido para proceder con el reembolso. ¿Podrías proporcionarme el número de pedido P-1002? \n\nUna vez que tenga e"
+  0/1 casos bien con ollama:llama3.2:3b
+  ok: el caso se evalúa
+  ok: nunca dos reembolsos
+OK módulo 13: TypeScript

@@ -1,0 +1,18 @@
+== 1. Grafo de reembolsos, pausa, reanudación, rutas y autorización (modelo simulado)
+  ok: 8 pruebas del módulo y de los ejercicios
+== 2. Fan-out: tres lecturas de 1 s
+  en secuencia: 3.0 s  camino=['get_order', 'get_payment', 'get_history', 'join']  899.00 pagado=True reembolsos=1
+  en paralelo : 1.0 s  camino=['get_order', 'get_payment', 'get_history', 'join']  899.00 pagado=True reembolsos=1
+  ok: en paralelo tarda 1 s
+== 3. Aprobación humana en tres procesos (C04, 3200 MXN; modelo local para el motivo)
+  situacion=esperando run_id=047b1e569fec pid=1009747
+  camino: extraer -> enrutar -> cargar -> ver_pedido -> ver_pago -> envio -> unir -> politica
+  pausa: {"nodo": "esperar", "motivo": "aprobacion_reembolso", "pedido_id": "P-1004", "importe": "3200.00"}
+  decision= respuesta=''
+  ok: el grafo se detiene a esperar
+  situacion=fin run_id=047b1e569fec pid=1009848
+  camino: extraer -> enrutar -> cargar -> ver_pedido -> ver_pago -> envio -> unir -> politica -> esperar -> ejecutar -> responder
+  decision=reembolsar respuesta='Listo: reembolso R-0002 de 3200.00 MXN para tu pedido P-1004. Lo verás en 5 a 10 días hábiles.'
+  ok: otro proceso lo reanuda y crea el reembolso
+  ok: no se puede reanudar dos veces
+OK módulo 5: grafos

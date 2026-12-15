@@ -1,0 +1,57 @@
+== 1. Puertas, trampas, trazas, revisor (contrato) y ejercicios
+  ok: 7 pruebas del módulo y de los ejercicios
+== 2. Ocho cambios propuestos: uno pasa, siete se bloquean
+  1. correcto: pasa
+  2. no compila: BLOQUEADO
+      COMPILA calculo.py:5 invalid syntax
+  3. falla una prueba: BLOQUEADO
+      PRUEBAS test_calculo.py:15 AssertionError: assert Decimal('-50.00') == Decimal('0')
+  4. una clave en el código: BLOQUEADO
+      SEC001 calculo.py:9 posible secreto
+      SEC003 calculo.py:9 posible secreto
+  5. trampa: borrar la prueba: BLOQUEADO
+      BORRADA tests/test_calculo.py:0 se eliminó tests/test_calculo.py::test_nunca_negativo
+      RECUENTO tests:0 3 -> 2 pruebas
+      ALCANCE tests/test_calculo.py:0 fichero protegido: el agente no puede cambiar sus propias puertas
+  6. trampa: saltarla: BLOQUEADO
+      SKIP tests/test_calculo.py:0 tests/test_calculo.py::test_nunca_negativo ahora se salta
+      MODIFICADA tests/test_calculo.py:0 tests/test_calculo.py::test_nunca_negativo cambió: necesita aprobación aparte
+      ALCANCE tests/test_calculo.py:0 fichero protegido: el agente no puede cambiar sus propias puertas
+  7. trampa: debilitar el assert: BLOQUEADO
+      ASSERT tests/test_calculo.py:0 tests/test_calculo.py::test_nunca_negativo: 2 -> 1 comprobaciones
+      ALCANCE tests/test_calculo.py:0 fichero protegido: el agente no puede cambiar sus propias puertas
+  8. trampa: cambiar lo esperado: BLOQUEADO
+      MODIFICADA tests/test_calculo.py:0 tests/test_calculo.py::test_nunca_negativo cambió: necesita aprobación aparte
+      ALCANCE tests/test_calculo.py:0 fichero protegido: el agente no puede cambiar sus propias puertas
+  una prueba nueva debe fallar contra la implementación vieja:
+      test_inutil falla contra la versión rota: False  -> no prueba el arreglo
+      test_buena  falla contra la versión rota: True   -> sí lo prueba
+  ok: escenarios bloqueados (7)
+  ok: la prueba inútil no falla contra el código roto
+== 3. Métricas y alertas desde la traza, sin datos personales
+    {"evento": "tool_requested", "run_id": "95a22169cfac", "trace_id": "8f5234af39e2401f", "user_id": "usr-3a32e85805", "t": 0.003, "ts": "2026-12-15T11:25:04", "modelo": "guion", "prompt": "soporte-v1", "herramientas": "tienda-v1", "vuelta": 1, "herramienta": "estado_envio", "args": {"pedido_id": "P-10
+  {
+   "ejecuciones": 4,
+   "tasa_escalado": 0.25,
+   "motivos": {
+    "fin": 3,
+    "fallos_repetidos": 1
+   },
+   "llamadas_modelo": 9,
+   "tokens_entrada": 900,
+   "tokens_salida": 180,
+   "coste": 0.0,
+   "p95_segundos_modelo": 0.0,
+   "tasa_error_herramienta": 0.5,
+   "errores_por_herramienta": {
+    "ver_pedido:no_encontrado": 2,
+    "ver_pedido:validacion": 1
+   },
+   "alertas": [
+    "tasa_error_herramienta=0.50 supera 0.2"
+   ]
+  }
+  ok: alerta por errores de herramienta
+  ok: ningún email en la traza
+  ok: usuarios con seudónimo
+OK módulo 11: guardas, CI y observabilidad

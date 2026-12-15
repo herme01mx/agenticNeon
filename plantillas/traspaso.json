@@ -1,0 +1,12 @@
+{
+  "task_id": "<id del caso>",
+  "from": "<especialista que entrega>",
+  "to": "<especialista siguiente | coordinator>",
+  "status": "completed | blocked | needs_input",
+  "facts": {
+    "<campo>": "<valor EXACTO devuelto por una herramienta>"
+  },
+  "evidence": ["<herramienta>:<traza_id>"],
+  "uncertainties": [],
+  "requested_next_action": "<acción que se pide al siguiente, o null>"
+}

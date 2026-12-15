@@ -1,0 +1,57 @@
+# Ejemplo de flujo de GitHub Actions con las puertas de la sección 11 del GEMINI.md, en orden de coste.
+# NO se ejecuta en el curso (no hay repositorio remoto): léelo, adáptalo y pruébalo en tu repositorio.
+# Va en .github/workflows/, que es una ruta PROTEGIDA: el agente no puede cambiarla (neon.puertas.PROTEGIDOS).
+name: agentes
+on: [pull_request]
+permissions:
+  contents: read            # mínimo privilegio también para la CI
+
+jobs:
+  puertas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}                     # para comparar con la rama base
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.14"}
+      - name: Dependencias desde el fichero de bloqueo
+        run: pip install --require-hashes -r requirements.lock
+      - name: Formato y lint
+        run: ruff format --check . && ruff check .
+      - name: Tipos
+        run: mypy herramientas/neon
+      - name: Pruebas unitarias y de integración (sin red, con modelos simulados)
+        run: pytest -q -p no:cacheprovider herramientas/pruebas */proyecto-handson/soluciones
+      - name: Repetir las pruebas para detectar inestabilidad
+        run: pytest -q -p no:cacheprovider herramientas/pruebas --count=3   # pytest-repeat
+      - name: Secretos
+        run: python -c "from pathlib import Path; from neon.puertas import secretos; f = secretos(Path('.')); print(*f, sep='\n'); raise SystemExit(bool(f))"
+        env: {PYTHONPATH: herramientas}
+      - name: Dependencias vulnerables
+        run: pip-audit -r requirements.lock
+      - name: Que no se rebajen las pruebas
+        run: |
+          git worktree add /tmp/base "origin/${{ github.base_ref }}"
+          python -c "from pathlib import Path; from neon.puertas import comparar_pruebas; f = comparar_pruebas(Path('/tmp/base'), Path('.')); print(*f, sep='\n'); raise SystemExit(bool(f))"
+        env: {PYTHONPATH: herramientas}
+
+  evaluacion:
+    needs: puertas                                   # lo caro, solo si lo barato pasó
+    runs-on: ubuntu-latest
+    environment: evaluacion                          # secretos con aprobación; nunca en PR de forks
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.14"}
+      - run: pip install --require-hashes -r requirements.lock
+      - name: Evaluación con repeticiones y puerta de publicación
+        run: python 10-evaluacion/proyecto-handson/soluciones/evaluar.py grafo --k 3 | tee evaluacion.txt
+        env:
+          PYTHONPATH: herramientas
+          MODELO: openrouter:google/gemini-4-neon
+          NEON_PERMITIR_PAGO: "1"                      # pago autorizado SOLO aquí, con tope en la cuenta
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      - name: La puerta decide
+        run: grep -q "SE PUEDE PUBLICAR" evaluacion.txt
+  # Después: revisión semántica independiente (revisor.py) y aprobación humana (environment con revisores).

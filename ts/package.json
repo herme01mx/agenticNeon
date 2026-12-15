@@ -1,0 +1,20 @@
+{
+  "name": "agentic-neon-ts",
+  "private": true,
+  "type": "module",
+  "description": "La parte en TypeScript del curso: la misma biblioteca neon, con zod y node:test.",
+  "engines": {"node": ">=24"},
+  "scripts": {
+    "tipos": "tsc --noEmit",
+    "test": "node --import tsx --test 'neon/*.test.ts' 'tienda/*.test.ts'"
+  },
+  "dependencies": {
+    "@google/genai": "3.9.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "tsx": "4.23.16",
+    "typescript": "7.0.2"
+  }
+}

@@ -1,0 +1,12 @@
+== 1. Catálogo, tres etapas, lectura acotada, revisor de skills y mapa (sin red)
+  ok: 7 pruebas del módulo y de los ejercicios
+== 2. Cuánto ocupa cada estrategia
+  manual entero :  4222 caracteres,  1347 tokens de entrada
+  catálogo      :   553 caracteres,   179 tokens de entrada
+  el catálogo ocupa el 13% del manual; con 10 vueltas por caso y 1000 casos al día, la diferencia es 11.7 M tokens/día (35.04 $/día con Gemini 4 Neon)
+  ok: el catálogo es más corto que el manual
+== 3. La skill la elige el código (C02)
+  C02: activadas=['reembolsos (código)'] leídos=[] llamadas=['comprobar_elegibilidad'] entrada=2530 motivo=fin acierta=no se esperaba 1 reembolso de 899.00 en P-1002; efectos=[]
+      respuesta: 'Lo siento, pero parece que el pedido P-1002 no es elegible para un reembolso. El motivo es que se considera que el envío fue perdido y no hay necesidad de aprobación adicional.\n\nEl importe máximo para este tipo de situac'
+  ok: se precarga la skill de reembolsos
+OK módulo 8: contexto y skills

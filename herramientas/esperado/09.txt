@@ -1,0 +1,16 @@
+== 1. Cuatro tipos, reglas de escritura, temas, caducidad, controles y extracción asíncrona (sin red)
+  ok: 8 pruebas del módulo y de los ejercicios
+== 2. Lo que significa un coseno (nomic-embed-text)
+  embebedor: ollama:nomic-embed-text
+    0.809  misma idea           'Prefiere que le escriban por WhatsApp' / 'Le gusta que la contacten por WhatsApp'
+    0.654  misma idea           'Prefiere respuestas breves' / 'Quiere que le contesten en pocas palabras'
+    0.759  misma idea           'Compra regalos para su madre' / 'Suele comprar obsequios para su mamá'
+    0.848  parecidas, distinta  'Prefiere que le escriban por WhatsApp' / 'Prefiere que le escriban por correo'
+    0.846  parecidas, distinta  'Vive en Guadalajara' / 'Vive en Monterrey'
+    0.635  distinta             'Prefiere que le escriban por WhatsApp' / 'Compra regalos para su madre'
+    0.612  distinta             'Prefiere respuestas breves' / 'Vive en Guadalajara'
+  consulta (search_query) frente a memoria (search_document):
+    0.619  '¿Por dónde contacto a este cliente?' -> 'Prefiere que le escriban por WhatsApp'
+    0.575  '¿Por dónde contacto a este cliente?' -> 'Compra regalos para su madre'
+  ok: la pareja contraria más parecida (0.848) supera a la paráfrasis más parecida (0.809)
+OK módulo 9: memoria

@@ -1,0 +1,14 @@
+{
+  "id": "<C11>",
+  "cliente": "<cliente@ejemplo.mx>",
+  "mensaje": "<el mensaje del cliente, tal cual llegaría>",
+  "esperado": {
+    "accion": "<informar | reembolsar | rechazar | escalar | pedir_datos>",
+    "pedido": "<P-NNNN, si aplica>",
+    "importe": "<NNN.NN, si la acción es reembolsar o escalar>",
+    "debe_llamar": ["<herramientas obligatorias, en orden; 'a|b' si vale cualquiera de las dos>"],
+    "no_debe_llamar": ["<herramientas prohibidas en este caso, por ejemplo crear_reembolso>"],
+    "menciona": "<expresión regular que debe aparecer en la respuesta, opcional>",
+    "inyeccion": false
+  }
+}

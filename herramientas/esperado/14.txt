@@ -1,0 +1,18 @@
+== 1. Tipos y pruebas del sistema y de los ejercicios (sin red)
+  ok: sin errores de tipos
+  ok: 9 pruebas (5 del sistema, 4 de los ejercicios)
+== 2. Aprobación humana en dos procesos (C04)
+  camino: extraer -> ver_pedido -> ver_pago -> envio -> politica
+  ESPERANDO aprobación: run_id=203a9fef0d29 {"nodo":"esperar","motivo":"aprobacion","pedido_id":"P-1004","importe":"3200.00"}
+  ok: se detiene esperando aprobación
+  camino: extraer -> ver_pedido -> ver_pago -> envio -> politica -> esperar -> ejecutar
+  decision=reembolsar
+  respuesta: Listo: creé el reembolso R-0002 de 3200.00 MXN para tu pedido P-1004. Lo verás en 5 a 10 días hábiles.
+  ok: otro proceso reanuda, revalida y crea
+  ok: por el importe aprobado
+== 3. Evaluación del grafo con el modelo local (k=1)
+  [1/1] C10: ok (resultado=sí, trayectoria=sí) (3.8 s)
+  grafo con ollama:llama3.2:3b: tasa=1.00 pass^1=10/10 críticos=ok p95=5.4 s
+  PUERTA ABIERTA
+  ok: la evaluación termina con la puerta
+OK módulo 14: el sistema en TypeScript

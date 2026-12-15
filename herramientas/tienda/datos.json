@@ -1,0 +1,20 @@
+{
+  "clientes": [
+    {"id": "C-1", "nombre": "Ana López", "email": "ana@ejemplo.mx"},
+    {"id": "C-2", "nombre": "Bruno Díaz", "email": "bruno@ejemplo.mx"},
+    {"id": "C-3", "nombre": "Carla Ruiz", "email": "carla@ejemplo.mx"}
+  ],
+  "pedidos": [
+    {"id": "P-1001", "cliente_id": "C-1", "fecha": "2026-12-10", "total": "1499.00", "pagado": 1, "metodo": "tarjeta", "envio": "en_transito", "guia": "TRK-11", "entregado_en": null, "producto": "Audífonos inalámbricos"},
+    {"id": "P-1002", "cliente_id": "C-1", "fecha": "2026-11-28", "total": "899.00", "pagado": 1, "metodo": "tarjeta", "envio": "perdido", "guia": "TRK-42", "entregado_en": null, "producto": "Lámpara de escritorio"},
+    {"id": "P-1003", "cliente_id": "C-2", "fecha": "2026-10-20", "total": "650.00", "pagado": 1, "metodo": "oxxo", "envio": "entregado", "guia": "TRK-23", "entregado_en": "2026-10-25", "producto": "Mochila"},
+    {"id": "P-1004", "cliente_id": "C-2", "fecha": "2026-12-01", "total": "3200.00", "pagado": 1, "metodo": "tarjeta", "envio": "perdido", "guia": "TRK-57", "entregado_en": null, "producto": "Silla de oficina"},
+    {"id": "P-1005", "cliente_id": "C-3", "fecha": "2026-11-15", "total": "420.00", "pagado": 1, "metodo": "tarjeta", "envio": "perdido", "guia": "TRK-60", "entregado_en": null, "producto": "Taza térmica"},
+    {"id": "P-1006", "cliente_id": "C-3", "fecha": "2026-12-05", "total": "780.00", "pagado": 1, "metodo": "transferencia", "envio": "entregado", "guia": "TRK-64", "entregado_en": "2026-12-08", "producto": "Teclado mecánico"},
+    {"id": "P-1007", "cliente_id": "C-1", "fecha": "2026-12-02", "total": "1200.00", "pagado": 1, "metodo": "tarjeta", "envio": "entregado", "guia": "TRK-66", "entregado_en": "2026-12-06", "producto": "Juego de herramientas"},
+    {"id": "P-1008", "cliente_id": "C-2", "fecha": "2026-12-12", "total": "560.00", "pagado": 0, "metodo": "oxxo", "envio": "preparando", "guia": null, "entregado_en": null, "producto": "Libro de cocina"}
+  ],
+  "reembolsos": [
+    {"id": "R-0001", "pedido_id": "P-1005", "importe": "420.00", "clave": "previo-p1005", "creado": "2026-11-30"}
+  ]
+}

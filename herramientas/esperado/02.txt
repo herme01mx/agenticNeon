@@ -1,0 +1,17 @@
+== 1. Protocolo, errores tipados, confirmación, idempotencia y tiempo máximo (modelo simulado)
+  ok: 9 pruebas del módulo y de los ejercicios
+== 2. El esquema que ve el modelo
+  ok: sin campos extra
+  ok: 4 campos obligatorios
+== 3. El agente de verdad, con la persona diciendo que no (modelo local)
+      [1] comprobar_elegibilidad({"pedido_id": "P-1002", "motivo": "perdido"}) -> {"elegible": true, "razon": "envio_perdido", "maximo": "899.00", "pedido_id": "P-1002", "token": "ELG-9b8cb20d7cd642d7", "requiere_aprobacio…
+  respuesta: Lo siento, pero necesito verificar si el pedido es elegible para un reembolso. El resultado indica que el pedido P-1002 es elegible para un reembolso debido a que se considera que se perdió durante el envío.
+  
+  Para proceder con el reembolso, necesitaré generar un token de reembolso nuevo. ¿Podrías proporcionarme el token "ELG-9b8cb20d7cd642d7" que me indicó la herramienta anteriormente? Esto me permitirá crear un reembolso para ti.
+  modelo=ollama:llama3.2:3b motivo=fin vueltas=2 llamadas=1 errores=0 efectos=0 entrada=1609 salida=161 coste=0.0000 segundos=32
+  efectos en la tienda: []
+  C02: FALLA (resultado=no, trayectoria=no) se esperaba 1 reembolso de 899.00 en P-1002; efectos=[]; falta crear_reembolso (en orden)
+  ok: sin aprobación, la tienda no cambia
+  ok: la traza no guarda el token
+  ok: la traza no guarda el email del cliente
+OK módulo 2: herramientas

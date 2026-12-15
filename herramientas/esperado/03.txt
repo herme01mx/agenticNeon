@@ -1,0 +1,7 @@
+== 1. Contrato, lista permitida, confirmación, evidencia, revisor y coherencia (modelo simulado)
+  ok: 8 pruebas del módulo y de los ejercicios
+== 2. La primera decisión de 2 casos, con esquema (modelo local)
+  C01 válida needs_input tool
+  C02 válida needs_input tool
+  ok: con esquema, las 2 decisiones cumplen el contrato
+OK módulo 3: contrato de salida

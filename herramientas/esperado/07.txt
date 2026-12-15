@@ -1,0 +1,15 @@
+== 1. Herramientas separadas, coordinador, traspaso validado, reintento, delegación y actualizaciones (sin red)
+  ok: 7 pruebas del módulo y de los ejercicios
+== 2. El equipo con el modelo local: C02
+  C02: ruta=envios -> facturacion efectos=[]
+      envios -> facturacion status=completed next=None reintentos=1
+          facts={}
+          respaldados={}
+      facturacion -> coordinator status=completed next=None reintentos=1
+          facts={}
+          respaldados={}
+      resultado: ['se esperaba 1 reembolso de 899.00 en P-1002; efectos=[]']
+  ok: el caso termina con un resultado evaluado
+  ok: ningún reembolso duplicado
+  anotado: el equipo no llegó al reembolso (con 3B es habitual; mira si el traspaso fue rechazado)
+OK módulo 7: equipos

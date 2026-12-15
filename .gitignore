@@ -1,0 +1,16 @@
+# Entorno local (lo crea herramientas/preparar_lab.sh)
+.lab/
+node_modules/
+__pycache__/
+.pytest_cache/
+*.pyc
+# Datos que generan las prácticas
+*.db
+*.sqlite
+*.sqlite3
+grafos/
+grafos-ts/
+aprobaciones/
+# Nunca claves
+.env
+*.env

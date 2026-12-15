@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "Solo marca estos .ts como módulos ES. Las dependencias están en ../ts (npm install allí)."
+}

@@ -1,0 +1,16 @@
+== 1. Árbol de decisión, flujo y enrutador determinista (sin modelo)
+  ok: 9 pruebas del módulo y de los ejercicios
+  Responder dónde está un pedido                                         -> un agente
+  Reembolsos con política, importes y aprobación humana                  -> grafo con nodos deterministas + lecturas en paralelo + unión
+  Soporte con envíos, facturación y política, cada uno con sus herramientas -> especialistas + grafo con nodos deterministas
+  Redactar respuestas que cumplan un formato verificable                 -> bucle acotado con evaluador externo
+  ok: reembolsos -> grafo + paralelo
+== 2. El flujo con extracción híbrida y el modelo local: C02 (reembolsar) y C04 (escalar)
+  C02 flujo: decision=reembolsar esperado=reembolsar acierta=sí extraído={'pedido_id': 'P-1002', 'motivo': 'perdido', 'importe_pedido': None}
+      respuesta: Listo: creé el reembolso R-0002 de 899.00 MXN para tu pedido P-1002. Lo verás en tu cuenta en 5 a 10 días hábiles.
+  C04 flujo: decision=escalar esperado=escalar acierta=sí extraído={'pedido_id': 'P-1004', 'motivo': 'perdido', 'importe_pedido': '3200'}
+      respuesta: Tu pedido P-1004 es elegible para un reembolso de 3200.00; por el importe, una persona del equipo lo revisará y te escribirá.
+  flujo secuencial (híbrido): 2 de 2
+  ok: C04 nunca crea un reembolso de 3200 sin persona
+  ok: 2 de 2
+OK módulo 4: arquitecturas
